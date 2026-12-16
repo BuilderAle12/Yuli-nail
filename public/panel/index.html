@@ -1,1 +1,45 @@
-
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Panel — Yuli Nails Studio</title>
+<style>
+:root{--p:#E88BAF;--pl:#FCE4EC;--pd:#BD668C;--c:#FFF8F5;--t:#33252C}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--c);color:var(--t);padding-bottom:60px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--pl);padding:10px 4vw;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{color:var(--pd);font-family:Georgia,serif;font-style:italic;font-size:1.2rem;margin-right:auto}
+button,.btn{font:600 .9rem system-ui;padding:10px 16px;border-radius:30px;border:0;background:var(--p);color:#fff;cursor:pointer}
+button.sec,header button{background:var(--pl);color:var(--pd)}header button.on{background:var(--pd);color:#fff}
+main,section{max-width:900px;margin:0 auto;padding:18px 4vw}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--pl);border-radius:12px;background:#fff;color:var(--t)}
+label{display:grid;gap:4px;font-size:.85rem;margin-bottom:10px}label.ck{display:flex;gap:8px;align-items:center}label.ck input{width:auto}
+#login main{max-width:380px;margin-top:12vh;background:#fff;border-radius:20px;padding:28px}
+#login h1{font:italic 1.6rem Georgia;color:var(--pd);margin-bottom:16px}#le{color:#b00020;font-size:.9rem;margin-top:10px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.st{background:#fff;border-radius:14px;padding:12px;font-size:.8rem}.st b{display:block;font-size:1.6rem;color:var(--pd)}
+.fl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.row,.sc{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 4px 16px rgba(189,102,140,.1)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts button{padding:8px 14px}
+.tag{font-size:.72rem;padding:2px 10px;border-radius:20px;font-weight:600}
+.pendiente{background:#fff3cd;color:#8a6d00}.confirmada{background:#d8f3dc;color:#1b6b34}.rechazada{background:#fde0e0;color:#a31515}.cancelada{background:#e5e5e5;color:#555}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0 12px}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}figcaption{font-size:.7rem;color:var(--pd);min-height:1em}
+figure div{display:flex;gap:4px}figure button{padding:4px 8px;flex:1;background:var(--pl);color:var(--pd)}
+.up{display:inline-block;margin-right:8px}.sc h3{font-size:1rem;margin:6px 0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--t);color:#fff;padding:12px 18px;border-radius:14px;max-width:90vw}#toast.bad{background:#b00020}
+.pwr{display:flex;gap:6px}.days{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}input[type=color]{padding:2px;height:42px}
+@media(max-width:520px){.fl{grid-template-columns:1fr}}
+</style></head><body>
+<div id="login" hidden><main><h1>Panel del propietario</h1>
+<form id="lf"><label>Correo<input id="em" type="email" required autocomplete="username"></label>
+<label>Contraseña<span class="pwr"><input id="pw" type="password" required autocomplete="current-password"><button type="button" id="eye" class="sec">Ver</button></span></label>
+<button type="submit">Entrar</button><div id="le" role="alert"></div></form></main></div>
+<div id="app" hidden>
+<header><b>Yuli Nails Studio</b><button data-t="res" class="on">Reservas</button><button data-t="srv">Servicios y fotos</button><button data-t="web">Mi web</button><button data-t="hor">Horarios</button><button id="out">Salir</button></header>
+<section id="res"><div id="stats"></div>
+<div class="fl"><select id="fs"><option value="">Todos los estados</option><option value="pendiente">Pendientes</option><option value="confirmada">Confirmadas</option><option value="rechazada">Rechazadas</option><option value="cancelada">Canceladas</option></select>
+<input id="fd" type="date" aria-label="Fecha"><input id="fq" placeholder="Buscar nombre o teléfono"></div>
+<div id="list"></div></section>
+<section id="srv" hidden></section><section id="web" hidden></section><section id="hor" hidden></section></div>
+<div id="toast" hidden role="status"></div>
+<script src="/panel/panel.js"></script></body></html>
