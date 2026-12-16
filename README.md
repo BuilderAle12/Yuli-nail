@@ -1,4 +1,4 @@
-# Nail Studio
+# Yuli nail
 Web pública (`index.html`) con reserva por fecha y hora, y panel del propietario en `/panel`:
 - **Reservas:** contadores, búsqueda por nombre/teléfono, filtro por fecha y estado, confirmar, rechazar, cancelar y cambiar fecha.
 - **Servicios y fotos:** editar nombre, descripción, precio, duración y disponibilidad; subir varias fotos desde la galería del teléfono, reordenar (la primera es la principal) y eliminar. Las fotos se reducen a 1600 px y se guardan en Netlify Blobs.
