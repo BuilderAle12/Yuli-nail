@@ -1,4 +1,4 @@
-import { db, json, load, admin } from '../lib/core.mjs';
+import { db, json, load, admin } from './_lib.mjs';
 export const config = { path: '/api/services' };
 const IMG = /^\/api\/img\/[a-f0-9-]{36}$/;
 

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { db, json, admin } from '../lib/core.mjs';
+import { db, json, admin } from './_lib.mjs';
 export const config = { path: ['/api/img', '/api/img/*'] };
 const ID = /^[a-f0-9-]{36}$/, nf = () => new Response('No encontrada', { status: 404 });
 

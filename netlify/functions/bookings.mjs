@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { db, json, admin, lockAll, load, dayBookings, slots, conflict, toMin, toHM } from '../lib/core.mjs';
+import { db, json, admin, lockAll, load, dayBookings, slots, conflict, toMin, toHM } from './_lib.mjs';
 export const config = { path: '/api/bookings' };
 const D = /^\d{4}-\d\d-\d\d$/, T = /^\d\d:\d\d$/;
 
@@ -25,10 +25,6 @@ export default async (req) => {
       const name = String(b.name || '').trim(), phone = String(b.phone || '').trim();
       const svc = svcs.find((s) => s.id === b.serviceId && s.active);
       if (name.length < 2 || name.length > 80 || !/^[+\d][\d\s-]{6,18}$/.test(phone) || !svc || !D.test(b.date) || !T.test(b.start)) return json({ error: 'Datos inválidos' }, 400);
-      const ip = req.headers.get('x-nf-client-connection-ip') || 'x', rl = db('ratelimit'), rk = 'b-' + ip, rr = (await rl.get(rk, { type: 'json' })) || { n: 0, t: Date.now() };
-      if (Date.now() - rr.t > 36e5) { rr.n = 0; rr.t = Date.now(); }
-      if (rr.n >= 10) return json({ error: 'Demasiadas solicitudes. Intenta más tarde.' }, 429);
-      rr.n++; await rl.setJSON(rk, rr);
       return await lockAll(['d-' + b.date], async () => {
         const bks = await dayBookings(b.date);
         if (!slots(b.date, svc, cfg, bks).includes(b.start)) return json({ error: 'Ese horario ya no está disponible' }, 409);
@@ -49,9 +45,6 @@ export default async (req) => {
       if (action === 'move' && (!D.test(date) || !T.test(start))) return json({ error: 'Datos inválidos' }, 400);
       return await lockAll([...new Set(['d-' + cur.date, 'd-' + nd])].sort(), async () => {
         const b = await store.get(key, { type: 'json' });
-        const OK = { confirm: ['pendiente'], reject: ['pendiente'], cancel: ['pendiente', 'confirmada'], move: ['pendiente', 'confirmada'] };
-        if (!b || !OK[action]) return json({ error: 'Acción inválida' }, 400);
-        if (!OK[action].includes(b.status)) return json({ error: 'Esa acción no aplica al estado actual de la cita' }, 409);
         const svc = svcs.find((s) => s.id === b.serviceId);
         const s0 = action === 'move' ? toMin(start) : toMin(b.start), e0 = s0 + (svc?.dur || toMin(b.end) - toMin(b.start));
         if (action === 'confirm' || (action === 'move' && b.status === 'confirmada')) {

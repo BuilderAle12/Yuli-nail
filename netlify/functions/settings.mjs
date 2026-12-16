@@ -1,4 +1,4 @@
-import { db, json, admin, load, toMin } from '../lib/core.mjs';
+import { db, json, admin, load, toMin } from './_lib.mjs';
 export const config = { path: '/api/settings' };
 const T = /^([01]\d|2[0-3]):[0-5]\d$/, D = /^\d{4}-\d\d-\d\d$/;
 const int = (v, a, b) => Number.isInteger(+v) && +v >= a && +v <= b;

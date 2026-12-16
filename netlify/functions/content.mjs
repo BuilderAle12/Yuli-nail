@@ -1,8 +1,8 @@
-import { db, json, admin } from '../lib/core.mjs';
+import { db, json, admin } from './_lib.mjs';
 export const config = { path: '/api/content' };
 const HEX = /^#[0-9a-fA-F]{6}$/, IMG = /^\/api\/img\/[a-f0-9-]{36}$/;
 export const DEFAULT = {
-  name: 'Yuli Nails Studio', logo: '', heroImage: '', heroTitle: 'Uñas y pies cuidados, sin prisa',
+  name: 'Nail Studio', logo: '', heroImage: '', heroTitle: 'Uñas y pies cuidados, sin prisa',
   heroText: 'Manicura y pedicura con productos de calidad, en un espacio tranquilo. Elige tu fecha y horario; te confirmamos tu cita.',
   servicesTitle: 'Servicios', bookTitle: 'Reservar horario',
   colors: { p: '#E88BAF', pl: '#FCE4EC', pd: '#BD668C', c: '#FFF8F5', t: '#33252C' },
