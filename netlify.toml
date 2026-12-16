@@ -1,0 +1,19 @@
+[build]
+  publish = "public"
+[functions]
+  node_bundler = "esbuild"
+[[redirects]]
+  from = "/panel"
+  to = "/panel/index.html"
+  status = 200
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
+[[headers]]
+  for = "/panel/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'"
+    Cache-Control = "no-store"
