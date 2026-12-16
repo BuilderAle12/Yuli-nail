@@ -43,51 +43,30 @@ footer{padding:28px 5vw;text-align:center;font:.85rem system-ui,sans-serif;color
 <div class="art" id="art"><i style="left:14%;height:30%"></i><i style="left:32%"></i><i style="left:50%;height:38%"></i><i style="left:68%"></i></div></header>
 <section id="servicios"><h2 id="st">Servicios</h2><div class="cards" id="cards"><p>Cargando…</p></div></section>
 <section id="reservar"><h2 id="bt">Reservar horario</h2>
-<div id="status" style="display:none;max-width:560px;margin-bottom:16px;padding:14px;border-radius:12px;background:var(--pl);font-family:system-ui,sans-serif"></div>
 <form id="f"><label>Servicio<select id="sv" required></select></label>
 <label>Fecha<input type="date" id="dt" required></label>
-<div><div style="font-size:.85rem;margin-bottom:6px">Horario disponible</div><div class="slots" id="sl"><span style="font-size:.9rem">Elige un servicio y una fecha</span></div></div>
 <label>Nombre<input id="nm" required minlength="2" maxlength="80" autocomplete="name"></label>
-<label>Teléfono<input id="ph" type="tel" required autocomplete="tel" pattern="[+0-9][0-9 \-]{6,18}"></label>
+<label>Número de contacto<input id="ph" type="tel" required autocomplete="tel" pattern="[+0-9][0-9 \-]{6,18}"></label>
 <button class="btn" id="go" type="submit">Enviar solicitud</button><div id="msg" role="status"></div></form></section>
-<footer id="ft">Tu solicitud queda pendiente hasta que el negocio la confirme.</footer>
+<footer id="ft">Te responderemos por WhatsApp con los horarios disponibles.</footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const api=async(u,o)=>{const r=await fetch(u,o);const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Error de conexión');return d};
 const show=(t,err)=>{const m=$('msg');m.style.display='block';m.textContent=t;m.classList.toggle('err',!!err)};
-let pick=null;
+const WA_FIJO='50231983449';/* PON AQUÍ EL NÚMERO DE WHATSAPP con código de país, solo números. Ej: '50212345678' */
+let WA=WA_FIJO,SV=[];
 $('dt').min=new Date(Date.now()-6*36e5).toISOString().slice(0,10);
 
-async function slots(){
-  pick=null;const sl=$('sl');
-  if(!$('sv').value||!$('dt').value){sl.textContent='Elige un servicio y una fecha';return}
-  sl.textContent='Buscando horarios…';
-  try{const d=await api(`/api/availability?service=${encodeURIComponent($('sv').value)}&date=${$('dt').value}`);
-    sl.innerHTML=d.slots.length?d.slots.map(t=>`<button type="button">${t}</button>`).join(''):'No hay horarios libres ese día. Prueba otra fecha.'}
-  catch(e){sl.textContent=e.message}
-}
-$('sl').onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...$('sl').children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');pick=e.target.textContent};
-$('dt').onchange=$('sv').onchange=slots;
-
-$('f').onsubmit=async e=>{e.preventDefault();
-  if(!pick)return show('Elige un horario.',true);
-  $('go').disabled=true;
-  try{const r=await api('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({serviceId:$('sv').value,date:$('dt').value,start:pick,name:$('nm').value,phone:$('ph').value})});
-    try{localStorage.setItem('ns-ref',JSON.stringify({key:r.key,token:r.token}))}catch{}
-    show(`Solicitud enviada para el ${$('dt').value} a las ${pick}. Está pendiente de confirmación.`);
-    $('f').reset();$('sl').textContent='Elige un servicio y una fecha';pick=null;checkRef();
-  }catch(err){show(err.message,true);slots()}
-  $('go').disabled=false};
-
-const L={pendiente:'pendiente de confirmación',confirmada:'confirmada',rechazada:'no pudo ser aceptada',cancelada:'cancelada'};
-async function checkRef(){
-  let r;try{r=JSON.parse(localStorage.getItem('ns-ref')||'null')}catch{}
-  if(!r)return;
-  try{const d=await api(`/api/bookings?key=${encodeURIComponent(r.key)}&token=${r.token}`);
-    const s=$('status');s.style.display='block';s.textContent=`Tu última solicitud (${d.date} a las ${d.start}) está ${L[d.status]||d.status}.`}catch{}
-}
+$('f').onsubmit=e=>{e.preventDefault();
+  const s=SV.find(x=>String(x.id)===$('sv').value);
+  if(!s)return show('Elige un servicio.',true);
+  if(!WA)return show('El WhatsApp del negocio aún no está configurado.',true);
+  const [y,m,d]=$('dt').value.split('-'),f=`${d}/${m}/${y}`;
+  const txt=`Yuli Nail\n\n• Servicio : ${s.name} (Q${s.price})\n• Fecha : ${f}\n• Nombre : ${$('nm').value.trim()}\n• Contacto : ${$('ph').value.trim()}\n\n¡Que horario tiene disponibles por la fecha | ${f} | !`;
+  show('Abriendo WhatsApp…');
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,'_blank')||(location.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`);
+};
 
 (async()=>{
   try{const c=await api('/api/content'),rt=document.documentElement.style;
@@ -95,17 +74,16 @@ async function checkRef(){
     document.title=c.name;$('lg').innerHTML=(c.logo?`<img src="${esc(c.logo)}" alt="" style="height:36px;vertical-align:middle;border-radius:8px;margin-right:8px">`:'')+esc(c.name);
     $('ht').textContent=c.heroTitle;$('hp').textContent=c.heroText;$('st').textContent=c.servicesTitle;$('bt').textContent=c.bookTitle;
     if(c.heroImage){$('art').innerHTML='';$('art').style.background=`url('${c.heroImage}') center/cover`}
-    const k=c.contact||{},w=(k.whatsapp||'').replace(/\D/g,''),L=[];
+    const k=c.contact||{},w=(k.whatsapp||'').replace(/\D/g,''),L=[];WA=w||WA_FIJO;
     if(k.phone)L.push(`<a href="tel:${esc(k.phone)}">${esc(k.phone)}</a>`);if(w)L.push(`<a href="https://wa.me/${w}">WhatsApp</a>`);
     if(k.email)L.push(`<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`);if(k.address)L.push(esc(k.address));
     $('ft').innerHTML=(L.length?`<p>${L.join(' · ')}</p>`:'')+$('ft').innerHTML;
   }catch(e){}
-  try{const S=await api('/api/services');
+  try{const S=await api('/api/services');SV=S;
     $('cards').innerHTML=S.map((s,i)=>`<article class="card"><div class="gal">${(s.images||[]).length?s.images.map(u=>`<div style="background:url('${esc(u)}') center/cover"></div>`).join(''):`<div style="background:linear-gradient(${120+i*40}deg,var(--pl),var(--p))"></div>`}</div>
 <div class="b"><h3>${esc(s.name)}</h3><div class="meta">Q${esc(s.price)} · ${esc(s.dur)} min</div>${s.desc?`<p>${esc(s.desc)}</p>`:''}<a class="btn" href="#reservar" data-s="${esc(s.id)}">Reservar</a></div></article>`).join('');
     $('sv').innerHTML='<option value="">Elige un servicio</option>'+S.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — Q${esc(s.price)} (${esc(s.dur)} min)</option>`).join('');
-    $('cards').onclick=e=>{const a=e.target.closest('[data-s]');if(a){$('sv').value=a.dataset.s;slots()}};
+    $('cards').onclick=e=>{const a=e.target.closest('[data-s]');if(a){$('sv').value=a.dataset.s}};
   }catch(e){$('cards').textContent='No se pudieron cargar los servicios.'}
-  checkRef();
 })();
 </script></body></html>
