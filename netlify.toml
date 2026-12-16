@@ -1,5 +1,5 @@
 [build]
-  publish = "public"
+  publish = "."
 [functions]
   node_bundler = "esbuild"
 [[redirects]]

@@ -1,4 +1,4 @@
-# Yuli Nails Studio
+# Nail Studio
 Web pública (`index.html`) con reserva por fecha y hora, y panel del propietario en `/panel`:
 - **Reservas:** contadores, búsqueda por nombre/teléfono, filtro por fecha y estado, confirmar, rechazar, cancelar y cambiar fecha.
 - **Servicios y fotos:** editar nombre, descripción, precio, duración y disponibilidad; subir varias fotos desde la galería del teléfono, reordenar (la primera es la principal) y eliminar. Las fotos se reducen a 1600 px y se guardan en Netlify Blobs.
@@ -12,17 +12,13 @@ Web pública (`index.html`) con reserva por fecha y hora, y panel del propietari
 2. Crea en Netlify: `ADMIN_EMAIL` (tu correo), `ADMIN_PASSWORD_HASH` (valor 1) y `SESSION_SECRET` (valor 2).
 3. No crees `ADMIN_PASSWORD` (si existe, tiene prioridad). Haz *Deploy → Trigger deploy*.
 
+**Importante:** Netlify solo inyecta las variables en las funciones al *desplegar*. Tras crear o cambiar una variable haz siempre *Deploys → Trigger deploy → Clear cache and deploy site*. Si sigue el error "Falta SESSION_SECRET", abre *Logs → Functions → auth*: la línea `[auth] SESSION_SECRET no visible…` indica qué ve la función (solo nombres, nunca valores).
+
 Para cambiar la contraseña repite el proceso con una nueva. También funciona `node scripts/hash.mjs "clave"` (formato scrypt).
 
 **Opción simple:** `ADMIN_EMAIL` + `ADMIN_PASSWORD` (texto visible para quien acceda a tu cuenta de Netlify); `SESSION_SECRET` es opcional en este caso.
 
 En la pantalla de entrada del panel hay un botón **Ver** para mostrar lo que escribes. Nunca se muestra la contraseña guardada.
-
-## Estructura
-`public/` (web y `/panel`, lo único que se publica) · `netlify/functions/` (API) · `netlify/lib/core.mjs` (lógica compartida) · `scripts/` (utilidades).
-
-## Si no aparecen horarios o algo falla
-Abre `https://TU-SITIO.netlify.app/api/health`. Debe mostrar `blobs: true`, `correo: true`, `contrasena: true` y `secreto: true`. Si `blobs` es `false`, el sitio no se desplegó desde Git con las dependencias (no uses arrastrar y soltar). En Netlify, *Logs → Functions* muestra el error exacto.
 
 ## Despliegue
 Sube la carpeta a GitHub → Netlify → Add new site → Import from Git. Build command vacío, publish `.`.
