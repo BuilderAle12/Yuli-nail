@@ -1,1 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuli Nails Studio</title>
+<style>
+:root{--p:#E88BAF;--pl:#FCE4EC;--pd:#BD668C;--w:#fff;--c:#FFF8F5;--t:#33252C}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.6 Georgia,'Times New Roman',serif;background:var(--c);color:var(--t)}
+h1,h2,h3,.logo{font-weight:400;letter-spacing:-.01em}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(255,248,245,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--pl)}
+.logo{font-size:1.4rem;color:var(--pd);font-style:italic}
+nav div{display:flex;gap:22px}nav a{color:var(--t);text-decoration:none;font-family:system-ui,sans-serif;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover{border-color:var(--p)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center;padding:8vh 5vw;min-height:80vh}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;color:var(--pd);animation:in 1s both}
+.hero p{margin:18px 0 28px;max-width:46ch;animation:in 1s .15s both}
+.btn{display:inline-block;font:600 .95rem system-ui,sans-serif;padding:13px 26px;border-radius:40px;border:0;cursor:pointer;text-decoration:none;background:var(--p);color:var(--w);transition:transform .2s,background .2s}
+.btn:hover{background:var(--pd);transform:translateY(-2px)}.btn.o{background:none;color:var(--pd);border:1.5px solid var(--p);margin-left:8px}
+.art{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 25%,#fff 0 6%,transparent 7%),linear-gradient(160deg,var(--pl),var(--p) 70%,var(--pd));position:relative;overflow:hidden;animation:in 1.2s .2s both}
+.art i{position:absolute;bottom:-4%;width:15%;height:34%;border-radius:40px 40px 10px 10px;background:var(--w);opacity:.85;box-shadow:inset 0 -10px 0 rgba(189,102,140,.25)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+section{padding:9vh 5vw}h2{font-size:2.2rem;color:var(--pd);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.card{background:var(--w);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px rgba(189,102,140,.12);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gal div{flex:0 0 100%;aspect-ratio:16/10;scroll-snap-align:center}
+.card .b{padding:22px}.meta{font:.9rem system-ui,sans-serif;color:var(--pd);margin:6px 0 14px}.card p{font-size:.95rem;margin-bottom:16px}
+form{max-width:560px;background:var(--w);padding:28px;border-radius:22px;box-shadow:0 8px 30px rgba(189,102,140,.12);display:grid;gap:14px;font-family:system-ui,sans-serif}
+label{font-size:.85rem;display:grid;gap:5px}input,select,textarea{font:inherit;padding:11px 13px;border:1.5px solid var(--pl);border-radius:12px;background:var(--c);color:var(--t)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p);outline-offset:1px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}.slots button{padding:8px 14px;border-radius:20px;border:1.5px solid var(--p);background:none;color:var(--pd);cursor:pointer;transition:.15s}
+.slots button.on,.slots button:hover{background:var(--p);color:var(--w)}
+#msg{padding:14px;border-radius:12px;background:var(--pl);display:none}
+footer{padding:28px 5vw;text-align:center;font:.85rem system-ui,sans-serif;color:var(--pd)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.art{max-width:300px;margin:auto}nav{justify-content:center}nav div{gap:14px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.err{background:#fde8e8!important}
+.sel{display:none}</style></head><body>
+<nav><span class="logo" id="lg">Yuli Nails Studio</span><div><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#reservar">Reservar horario</a></div></nav>
+<header class="hero" id="inicio"><div>
+<h1 id="ht">Uñas y pies cuidados, sin prisa</h1>
+<p id="hp">Manicura y pedicura con productos de calidad, en un espacio tranquilo. Elige tu fecha y horario; te confirmamos tu cita.</p>
+<a class="btn" href="#reservar">Reservar horario</a><a class="btn o" href="#servicios">Ver servicios</a></div>
+<div class="art" id="art"><i style="left:14%;height:30%"></i><i style="left:32%"></i><i style="left:50%;height:38%"></i><i style="left:68%"></i></div></header>
+<section id="servicios"><h2 id="st">Servicios</h2><div class="cards" id="cards"><p>Cargando…</p></div></section>
+<section id="reservar"><h2 id="bt">Reservar horario</h2>
+<div id="status" style="display:none;max-width:560px;margin-bottom:16px;padding:14px;border-radius:12px;background:var(--pl);font-family:system-ui,sans-serif"></div>
+<form id="f"><label>Servicio<select id="sv" required></select></label>
+<label>Fecha<input type="date" id="dt" required></label>
+<div><div style="font-size:.85rem;margin-bottom:6px">Horario disponible</div><div class="slots" id="sl"><span style="font-size:.9rem">Elige un servicio y una fecha</span></div></div>
+<label>Nombre<input id="nm" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>Teléfono<input id="ph" type="tel" required autocomplete="tel" pattern="[+0-9][0-9 \-]{6,18}"></label>
+<button class="btn" id="go" type="submit">Enviar solicitud</button><div id="msg" role="status"></div></form></section>
+<footer id="ft">Tu solicitud queda pendiente hasta que el negocio la confirme.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(u,o)=>{const r=await fetch(u,o);const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Error de conexión');return d};
+const show=(t,err)=>{const m=$('msg');m.style.display='block';m.textContent=t;m.classList.toggle('err',!!err)};
+let pick=null;
+$('dt').min=new Date(Date.now()-6*36e5).toISOString().slice(0,10);
 
+async function slots(){
+  pick=null;$('msg').style.display='none';const sl=$('sl');
+  if(!$('sv').value||!$('dt').value){sl.textContent='Elige un servicio y una fecha';return}
+  sl.textContent='Buscando horarios…';
+  try{const d=await api(`/api/availability?service=${encodeURIComponent($('sv').value)}&date=${$('dt').value}`);
+    sl.innerHTML=d.slots.length?d.slots.map(t=>`<button type="button">${t}</button>`).join(''):esc(d.reason||'No hay horarios libres ese día.')}
+  catch(e){sl.textContent='No se pudieron cargar los horarios ('+e.message+'). Revisa tu conexión e intenta de nuevo.'}
+}
+$('sl').onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...$('sl').children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');pick=e.target.textContent};
+$('dt').onchange=$('sv').onchange=slots;
+
+$('f').onsubmit=async e=>{e.preventDefault();
+  if(!pick)return show('Elige un horario.',true);
+  $('go').disabled=true;
+  try{const r=await api('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({serviceId:$('sv').value,date:$('dt').value,start:pick,name:$('nm').value,phone:$('ph').value})});
+    try{localStorage.setItem('ns-ref',JSON.stringify({key:r.key,token:r.token}))}catch{}
+    show(`Solicitud enviada para el ${$('dt').value} a las ${pick}. Está pendiente de confirmación.`);
+    $('f').reset();$('sl').textContent='Elige un servicio y una fecha';pick=null;checkRef();
+  }catch(err){show(err.message,true);slots()}
+  $('go').disabled=false};
+
+const L={pendiente:'pendiente de confirmación',confirmada:'confirmada',rechazada:'no pudo ser aceptada',cancelada:'cancelada'};
+async function checkRef(){
+  let r;try{r=JSON.parse(localStorage.getItem('ns-ref')||'null')}catch{}
+  if(!r)return;
+  try{const d=await api(`/api/bookings?key=${encodeURIComponent(r.key)}&token=${r.token}`);
+    const s=$('status');s.style.display='block';s.textContent=`Tu última solicitud (${d.date} a las ${d.start}) está ${L[d.status]||d.status}.`}catch{}
+}
+
+(async()=>{
+  try{const c=await api('/api/content'),rt=document.documentElement.style;
+    for(const [k,v] of Object.entries({p:'--p',pl:'--pl',pd:'--pd',c:'--c',t:'--t'}))if(/^#[0-9a-f]{6}$/i.test(c.colors?.[k]))rt.setProperty(v,c.colors[k]);
+    document.title=c.name;$('lg').innerHTML=(c.logo?`<img src="${esc(c.logo)}" alt="" style="height:36px;vertical-align:middle;border-radius:8px;margin-right:8px">`:'')+esc(c.name);
+    $('ht').textContent=c.heroTitle;$('hp').textContent=c.heroText;$('st').textContent=c.servicesTitle;$('bt').textContent=c.bookTitle;
+    if(c.heroImage){$('art').innerHTML='';$('art').style.background=`url('${c.heroImage}') center/cover`}
+    const k=c.contact||{},w=(k.whatsapp||'').replace(/\D/g,''),L=[];
+    if(k.phone)L.push(`<a href="tel:${esc(k.phone)}">${esc(k.phone)}</a>`);if(w)L.push(`<a href="https://wa.me/${w}">WhatsApp</a>`);
+    if(k.email)L.push(`<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`);if(k.address)L.push(esc(k.address));
+    $('ft').innerHTML=(L.length?`<p>${L.join(' · ')}</p>`:'')+$('ft').innerHTML;
+  }catch(e){}
+  try{const S=await api('/api/services');
+    $('cards').innerHTML=S.map((s,i)=>`<article class="card"><div class="gal">${(s.images||[]).length?s.images.map(u=>`<div style="background:url('${esc(u)}') center/cover"></div>`).join(''):`<div style="background:linear-gradient(${120+i*40}deg,var(--pl),var(--p))"></div>`}</div>
+<div class="b"><h3>${esc(s.name)}</h3><div class="meta">Q${esc(s.price)} · ${esc(s.dur)} min</div>${s.desc?`<p>${esc(s.desc)}</p>`:''}<a class="btn" href="#reservar" data-s="${esc(s.id)}">Reservar</a></div></article>`).join('');
+    $('sv').innerHTML='<option value="">Elige un servicio</option>'+S.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — Q${esc(s.price)} (${esc(s.dur)} min)</option>`).join('');
+    $('cards').onclick=e=>{const a=e.target.closest('[data-s]');if(a){$('sv').value=a.dataset.s;slots()}};
+  }catch(e){$('cards').textContent='No se pudieron cargar los servicios.'}
+  checkRef();
+})();
+</script></body></html>
